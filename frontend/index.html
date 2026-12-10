@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Lost & Found</title>
+    <!--Icon libary-->
+    <link href="https://cdn.lineicons.com/5.1/line/lineicons.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
+        rel="stylesheet">
+
+   
+</head>
+
+<body class="bg-[#F6F4EE] text-[#17243A] font-['Manrope']">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="sticky top-0 z-50 bg-[#07182D] text-white border-b border-white/10">
+
+        <div class="max-w-[1500px] mx-auto h-[88px] px-8 flex items-center">
+
+            <!-- LOGO -->
+            <div class="flex items-center gap-4 shrink-0">
+
+                <!-- Temporary crest -->
+                <div
+                    class="w-12 h-12 rounded-full border-2 border-[#C5963D] flex items-center justify-center text-[#C5963D] font-serif text-2xl">
+                    C
+                </div>
+
+                <div>
+                    <h1 class="font-['Source_Serif_4'] text-[28px] leading-none">
+                        Campus Lost & Found
+                    </h1>
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+            <nav class="ml-20 flex items-center gap-9 h-full animate-on-load delay-1">
+
+                <a href="#"
+                    class="nav-link relative h-full flex items-center text-[#F5F1E8] text-[15px] group">
+
+                    All items
+
+                    <span
+                        class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#C5963D]">
+                    </span>
+
+                </a>
+
+                <a href="#"
+                    class="nav-link text-[#F5F1E8] text-[15px] hover:text-[#C5963D] transition">
+                    Lost
+                </a>
+
+                <a href="#"
+                    class="nav-link text-[#F5F1E8] text-[15px] hover:text-[#C5963D] transition">
+                    Found
+                </a>
+
+                <a href="#"
+                    class="nav-link text-[#F5F1E8] text-[15px] hover:text-[#C5963D] transition">
+                    Claimed
+                </a>
+
+                <a href="#"
+                    class="nav-link text-[#F5F1E8] text-[15px] hover:text-[#C5963D] transition">
+                    How it works
+                </a>
+
+                <a href="#"
+                    class="nav-link text-[#F5F1E8] text-[15px] hover:text-[#C5963D] transition">
+                    Contact
+                </a>
+
+            </nav>
+
+
+            <!-- RIGHT SIDE -->
+            <div class="ml-auto flex items-center gap-7">
+
+
+                <!-- SEARCH -->
+                <div
+                    class="w-[330px] h-[42px] border border-white/20 rounded-md flex items-center px-4 gap-3 text-white/50">
+
+                    <input
+                        type="text"
+                        placeholder="Search items, locations, or keywords"
+                        class="flex-1 bg-transparent outline-none text-sm text-white placeholder:text-white/50">
+
+                    <!-- Search icon -->
+                    <i class="lni lni-search-1"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                        class="w-5 h-5"> 
+
+                     </i>
+
+                </div>
+
+
+                <!-- NOTIFICATION -->
+                <button
+                    class="relative text-white/90 hover:text-[#C5963D] transition motion-button">
+
+                    <i class="lni lni-bell-1 text-2xl"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                        class="w-7 h-7">
+
+                        
+                    </i>
+
+                    <!-- notification count -->
+                    <span
+                        class="notification-count absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#C5963D] text-[#07182D] text-[11px] font-semibold flex items-center justify-center">
+                        2
+                    </span>
+
+                </button>
+
+
+                <!-- LOGIN / ACCOUNT -->
+                <button id="accountButton" aria-expanded="false" aria-controls="accountPanel"
+                    class="flex items-center gap-3 group motion-button">
+
+                    <span
+                    class="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center text-sm">
+                        AC
+                     </span>
+
+                         <i class="lni lni-chevron-down text-lg group-hover:text-[#C5963D] transition"></i>
+
+                </button>
+
+                <div id="accountPanel" aria-hidden="true"
+    class="account-panel hidden absolute right-8 top-[76px] w-[360px] bg-white text-[#17243A] rounded-xl border border-[#DED9CE] shadow-xl overflow-hidden">
+
+    <!-- Panel header -->
+    <div class="px-6 pt-6 pb-5 border-b border-[#E5E1D8]">
+
+        <p class="text-xs uppercase tracking-[0.15em] text-[#A18A62]">
+            Campus account
+        </p>
+
+        <h2 class="mt-2 text-2xl font-['Source_Serif_4']">
+            Welcome back
+        </h2>
+
+        <p class="mt-1 text-sm text-gray-500">
+            Sign in to manage your lost & found reports.
+        </p>
+
+    </div>
+
+
+    <!-- Login form -->
+    <div class="p-6">
+<label class="block text-sm font-medium mb-2">Campus email</label>
+<input type="email" placeholder="name@university.edu" class="w-full h-11 px-3 border border-[#D8D4C9] rounded-lg bg-[#FAF9F6] outline-none focus:border-[#2E4374] focus:ring-2 focus:ring-[#2E4374]/10">
+<label class="block text-sm font-medium mb-2 mt-5">Password</label>
+<input type="password" placeholder="Enter your password" class="w-full h-11 px-3 border border-[#D8D4C9] rounded-lg bg-[#FAF9F6] outline-none focus:border-[#2E4374] focus:ring-2 focus:ring-[#2E4374]/10">
+<button class="w-full h-11 mt-6 rounded-lg bg-[#B98B2E] text-[#07182D] font-semibold text-sm">Sign in</button>
+<div class="flex items-center gap-3 my-5"><div class="flex-1 h-px bg-[#E5E1D8]"></div><span class="text-xs text-gray-400">OR</span><div class="flex-1 h-px bg-[#E5E1D8]"></div></div>
+<button class="w-full h-11 rounded-lg border border-[#D8D4C9] text-sm font-medium">Continue with campus SSO</button>
+<p class="text-center text-sm text-gray-500 mt-5">New here? <button id="createAccountButton" class="text-[#2E4374] font-semibold">Create an account</button></p>
+</div>
+
+</div>
+                
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="max-w-[1500px] mx-auto px-8 pt-16 pb-12">
+
+        <div class="flex items-end justify-between gap-10">
+
+            <!-- LEFT SIDE -->
+            <div>
+
+                <p class="animate-on-load text-xs uppercase tracking-[0.18em] text-[#A18A62] font-medium mb-4">
+                    Campus Lost & Found
+                </p>
+
+                <h2 class="animate-on-load delay-1 font-['Source_Serif_4'] text-[#17243A] text-6xl leading-[1.05] max-w-[700px]">
+                    Find what belongs to you.
+                </h2>
+
+                <p class="animate-on-load delay-2 mt-5 text-[#6B675C] text-base max-w-[600px] leading-7">
+                    Search or browse items reported lost and found across campus.
+                    Every item has a story — help us get it back to its owner.
+                </p>
+
+            </div>
+
+
+            <!-- REPORT BUTTON -->
+            <button
+                class="animate-on-load delay-3 motion-button transition delay-150 duration-250 ease-in-out hover:-translate-y-1 hover:scale-110  shrink-0 flex items-center gap-3
+                       bg-[#B98B2E] hover:bg-[#C9A04C]
+                       text-[#07182D]
+                       px-6 py-3.5
+                       rounded-lg
+                       font-semibold text-sm
+                       transition">
+
+                <i class="lni lni-plus text-lg"></i>
+
+                Report an item
+
+            </button>
+
+        </div>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <div class="animate-on-load delay-4 mt-12 flex items-center gap-16">
+
+            <!-- STAT 1 -->
+            <div class="flex items-center gap-4">
+
+                <div
+                    class="w-11 h-11 rounded-full
+                           bg-[#E9E3D5]
+                           flex items-center justify-center
+                           text-[#B98B2E]">
+
+                    <i class="lni lni-bar-chart-4 text-xl"></i>
+
+                </div>
+
+                <div>
+                
+                    <p class="font-['Source_Serif_4']
+                              text-3xl
+                              text-[#17243A]">
+                        243
+                    </p>
+
+                    <p class="text-xs uppercase
+                              tracking-[0.12em]
+                              text-[#8A867B]">
+                        Active reports
+                    </p>
+                    
+                </div>
+
+            </div>
+
+
+            <!-- DIVIDER -->
+            <div class="h-10 w-px bg-[#DED9CE]"></div>
+
+
+            <!-- STAT 2 -->
+            <div class="flex items-center gap-4">
+
+                <div
+                    class="w-11 h-11 rounded-full
+                           bg-[#E9E3D5]
+                           flex items-center justify-center
+                           text-[#B98B2E]">
+
+                    <i class="lni lni-shield-2 text-xl"></i>
+
+                </div>
+
+                <div>
+
+                    <p class="font-['Source_Serif_4']
+                              text-3xl
+                              text-[#17243A]">
+                        1,128
+                    </p>
+
+                    <p class="text-xs uppercase
+                              tracking-[0.12em]
+                              text-[#8A867B]">
+                        Items reunited
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+<!-- ================= FILTER TOOLBAR ================= -->
+
+<section class="reveal-on-scroll max-w-[1500px] mx-auto px-8 pb-8">
+
+    <div class="border-y border-[#DED9CE] py-5 flex items-center justify-between gap-6">
+
+        <!-- FILTERS -->
+        <div class="flex items-center gap-3">
+
+            <!-- Status -->
+            <button
+                class="soft-control flex items-center gap-3
+                       h-10 px-4
+                       bg-white
+                       border border-[#D8D4C9]
+                       rounded-md
+                       text-sm text-[#17243A]
+                       hover:border-[#B98B2E]
+                       transition">
+
+                <span>Status</span>
+
+                <i class="lni lni-chevron-down text-sm text-[#8A867B]"></i>
+
+            </button>
+
+
+            <!-- Category -->
+            <button
+                class="soft-control flex items-center gap-3
+                       h-10 px-4
+                       bg-white
+                       border border-[#D8D4C9]
+                       rounded-md
+                       text-sm text-[#17243A]
+                       hover:border-[#B98B2E]
+                       transition">
+
+                <span>Category</span>
+
+                <i class="lni lni-chevron-down text-sm text-[#8A867B]"></i>
+
+            </button>
+
+
+            <!-- Location -->
+            <button
+                class="soft-control flex items-center gap-3
+                       h-10 px-4
+                       bg-white
+                       border border-[#D8D4C9]
+                       rounded-md
+                       text-sm text-[#17243A]
+                       hover:border-[#B98B2E]
+                       transition">
+
+                <span>Location</span>
+
+                <i class="lni lni-chevron-down text-sm text-[#8A867B]"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- SORT -->
+        <button
+            class="soft-control flex items-center gap-3
+                   h-10 px-4
+                   bg-transparent
+                   text-sm text-[#6B675C]
+                   hover:text-[#17243A]
+                   transition">
+
+            <span>Sort by</span>
+
+            <span class="font-medium text-[#17243A]">
+                Newest
+            </span>
+
+            <i class="lni lni-chevron-down text-sm"></i>
+
+        </button>
+
+    </div>
+
+</section>
+<!-- ================= ITEM GRID ================= -->
+
+<section class="reveal-on-scroll max-w-[1500px] mx-auto px-8 pb-12">
+
+    <div class="grid grid-cols-4 gap-4">
+
+
+        <!-- CARD 1 -->
+        <article class="animate-card bg-white border border-[#DED9CE] rounded-lg overflow-hidden">
+
+            <div class="relative h-[300px] bg-[#E8E5DC]">
+
+                <img
+                    src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+                    alt="Black backpack"
+                    class="image-zoom w-full h-full object-cover">
+
+                <span
+                    class="absolute top-4 left-4
+                           px-3 py-1
+                           rounded-full
+                           bg-[#E4EBDD]
+                           text-[#4B6B3A]
+                           text-xs font-semibold">
+                    Found
+                </span>
+
+            </div>
+
+
+            <div class="p-5">
+
+                <p class="text-xs uppercase tracking-[0.12em] text-[#9B968A]">
+                    Bags & Accessories
+                </p>
+
+                <h3 class="mt-2 font-['Source_Serif_4'] text-xl text-[#17243A]">
+                    Black backpack
+                </h3>
+
+                <div class="mt-4 space-y-2 text-sm text-[#6B675C]">
+
+                    <p class="flex items-center gap-2">
+                        <i class="lni lni-map-marker-1"></i>
+                        Library, 2nd floor
+                    </p>
+
+                    <p class="flex items-center gap-2">
+                        <i class="lni lni-calendar-days"></i>
+                        Reported Aug 24
+                    </p>
+
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-[#E8E4DA] flex items-center justify-between">
+
+                    <span class="font-mono text-xs text-[#9B968A]">
+                        LF-0482
+                    </span>
+
+                    <button class="motion-link text-sm font-medium text-[#2E4374]">
+                        View item →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+    </div>
+
+</section>
+
+<!-- ================= RESULTS / PAGINATION ================= -->
+
+<section class="reveal-on-scroll max-w-[1500px] mx-auto px-8 pb-16">
+
+    <div class="border-t border-[#DED9CE] pt-5 flex items-center justify-between">
+
+        <!-- RESULT COUNT -->
+        <p class="text-sm text-[#8A867B]">
+            Showing
+            <span class="font-medium text-[#17243A]">1–7</span>
+            of
+            <span class="font-medium text-[#17243A]">243</span>
+            items
+        </p>
+
+
+        <!-- PAGINATION -->
+        <div class="flex items-center gap-2">
+
+            <button
+                class="soft-control w-9 h-9 flex items-center justify-center
+                       rounded-md border border-[#DED9CE]
+                       text-[#9B968A]
+                       hover:border-[#B98B2E]
+                       transition">
+
+                <i class="lni lni-chevron-left text-sm"></i>
+
+            </button>
+
+
+            <button
+                class="soft-control w-9 h-9 flex items-center justify-center
+                       rounded-md bg-[#17243A]
+                       text-white text-sm font-medium">
+                1
+            </button>
+
+
+            <button
+                class="soft-control w-9 h-9 flex items-center justify-center
+                       rounded-md border border-[#DED9CE]
+                       text-[#6B675C]
+                       hover:border-[#B98B2E]
+                       transition">
+                2
+            </button>
+
+
+            <button
+                class="soft-control w-9 h-9 flex items-center justify-center
+                       rounded-md border border-[#DED9CE]
+                       text-[#6B675C]
+                       hover:border-[#B98B2E]
+                       transition">
+                3
+            </button>
+
+
+            <span class="px-1 text-[#9B968A]">
+                ...
+            </span>
+
+
+            <button
+                class="w-9 h-9 flex items-center justify-center
+                       rounded-md border border-[#DED9CE]
+                       text-[#6B675C]
+                       hover:border-[#B98B2E]
+                       transition">
+
+                <i class="lni lni-chevron-right text-sm"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+<!-- ================= FOOTER ================= -->
+
+<footer class="reveal-on-scroll bg-[#07182D] text-white">
+
+    <div class="max-w-[1500px] mx-auto px-8 py-12">
+
+        <div class="flex items-start justify-between gap-12">
+
+            <!-- BRAND -->
+            <div class="max-w-md">
+
+                <div class="flex items-center gap-3">
+
+                    <div
+                        class="w-10 h-10 rounded-full
+                               border border-[#C5963D]
+                               flex items-center justify-center
+                               text-[#C5963D]
+                               font-serif">
+                        C
+                    </div>
+
+                    <h2 class="font-['Source_Serif_4'] text-xl">
+                        Campus Lost & Found
+                    </h2>
+
+                </div>
+
+                <p class="mt-5 text-sm leading-6 text-white/60 max-w-sm">
+                    A campus-wide platform for reporting, discovering,
+                    and returning lost belongings to their owners.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+            <div>
+
+                <h3 class="text-xs uppercase tracking-[0.15em] text-[#C5963D]">
+                    Explore
+                </h3>
+
+                <div class="mt-4 space-y-3 text-sm text-white/65">
+
+                    <a href="#" class="block hover:text-white transition">
+                        All items
+                    </a>
+
+                    <a href="#" class="block hover:text-white transition">
+                        Lost items
+                    </a>
+
+                    <a href="#" class="block hover:text-white transition">
+                        Found items
+                    </a>
+
+                    <a href="#" class="block hover:text-white transition">
+                        How it works
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUPPORT -->
+            <div>
+
+                <h3 class="text-xs uppercase tracking-[0.15em] text-[#C5963D]">
+                    Support
+                </h3>
+
+                <div class="mt-4 space-y-3 text-sm text-white/65">
+
+                    <a href="#" class="block hover:text-white transition">
+                        Contact
+                    </a>
+
+                    <a href="#" class="block hover:text-white transition">
+                        Help center
+                    </a>
+
+                    <a href="#" class="block hover:text-white transition">
+                        Campus services
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- TAGLINE -->
+            <div class="text-right">
+
+                <p class="font-['Source_Serif_4'] text-2xl text-white">
+                    Every item has a story.
+                </p>
+
+                <p class="mt-2 text-sm text-white/50">
+                    Let's help it find its way home.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM -->
+        <div
+            class="mt-12 pt-6
+                   border-t border-white/10
+                   flex items-center justify-between">
+
+            <p class="text-xs text-white/40">
+                © 2026 Campus Lost & Found
+            </p>
+
+            <p class="text-xs text-white/40">
+                Built for the campus community
+            </p>
+
+        </div>
+
+    
+
+ </footer>
+
+
+
+</body>
+<script>
+const accountButton = document.getElementById("accountButton");
+const accountPanel = document.getElementById("accountPanel");
+accountButton.addEventListener("click", function () { accountPanel.classList.toggle("hidden"); });
+</script>
+</html>

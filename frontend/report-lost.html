@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="account-bar.css">
+
+    <title>Report a Lost Item | UniFind</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+
+    <!-- Page Animation -->
+
+    <style>
+
+        /* Fade the page sections in and move them into place */
+
+        @keyframes fade-in-up {
+
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        .animate-page-item {
+
+            opacity: 0;
+
+            transform: translateY(16px);
+
+            animation:
+                fade-in-up
+                400ms
+                cubic-bezier(0.22, 1, 0.36, 1)
+                forwards;
+
+        }
+
+
+        /* Respect reduced motion preferences */
+
+        .step-panel {
+            display: block;
+        }
+
+        .step-panel.hidden {
+            display: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .animate-page-item {
+
+                animation: none;
+
+                opacity: 1;
+
+                transform: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="bg-slate-50 text-slate-800">
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="h-[72px] bg-white border-b border-slate-200">
+
+        <div
+            class="max-w-[1400px] h-full mx-auto
+                   px-5 sm:px-8
+                   flex items-center justify-between"
+        >
+
+
+            <!-- BRAND -->
+
+            <a
+                href="dashboard.html"
+                class="flex items-center gap-3 group"
+            >
+
+                <div
+                    class="w-10 h-10
+                           rounded-xl
+                           bg-indigo-600
+
+                           flex items-center
+                           justify-center
+
+                           text-white
+                           text-2xl
+
+                           group-hover:scale-105
+                           group-hover:shadow-lg
+
+                           transition duration-200"
+                >
+                    <i data-lucide="search" class="w-6 h-6"></i>
+                </div>
+
+
+                <div>
+
+                    <h1
+                        class="font-bold
+                               text-lg
+                               text-slate-900
+
+                               group-hover:text-indigo-600
+
+                               transition"
+                    >
+                        UniFind
+                    </h1>
+
+
+                    <p class="hidden sm:block
+                              text-[11px]
+                              text-slate-500">
+                        University lost & found
+                    </p>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- RIGHT -->
+
+            <div class="relative flex items-center gap-3">
+
+                <a
+                    href="dashboard.html"
+
+                    class="border border-slate-200
+                           rounded-xl
+
+                           px-3 sm:px-5
+                           py-2.5
+
+                           text-sm
+                           font-semibold
+
+                           text-slate-700
+
+                           hover:bg-slate-50
+                           hover:border-slate-300
+                           hover:-translate-y-0.5
+
+                           transition duration-200"
+                >
+
+                    ←
+
+                    <span class="hidden sm:inline">
+                        Back to directory
+                    </span>
+
+                </a>
+
+
+                <button type="button" aria-label="Notifications" class="notification-trigger w-10 h-10 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:border-slate-300 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-6 w-6">
+                        <circle cx="12" cy="13" r="8"></circle>
+                        <path d="M12 9v4l2.5 1.5M5.8 4.2 3.5 6.5M18.2 4.2l2.3 2.3M12 2.5v2.5"></path>
+                    </svg>
+                </button>
+                <button id="accountButton" type="button" aria-expanded="false" aria-controls="accountPanel" class="account-trigger w-10 h-10 rounded-full overflow-hidden bg-[#DDE5F0] flex items-center justify-center text-[#4F46E5] font-semibold text-sm" aria-label="Open account panel">
+                    <span id="accountInitials">?</span>
+                </button>
+
+                <div id="accountPanel" aria-hidden="true" class="hidden absolute right-0 top-[58px] z-50 w-[360px] max-w-[calc(100vw-2rem)] bg-white text-[#26344A] rounded-2xl border border-[#E1E8F0] shadow-xl overflow-hidden">
+                    <div class="px-6 pt-6 pb-5 border-b border-[#E8EDF3]">
+                        <p class="text-xs uppercase tracking-[0.12em] text-[#4F46E5] font-semibold">Account</p>
+                        <h2 class="mt-2 text-2xl font-semibold">Welcome back</h2>
+                        <p class="mt-1 text-sm text-[#687A98]">Sign in to manage your lost &amp; found reports.</p>
+                    </div>
+                    <div class="p-6">
+                        <p id="accountSignedIn" class="text-sm">Signed in as <strong id="accountPanelName"></strong></p>
+                        <a id="adminReviewLink" href="admin/reports" class="hidden mt-4 block text-sm font-semibold text-[#4F46E5]">Review submitted reports</a>
+                        <a id="accountLoginLink" href="account.html" class="hidden mt-4 block text-sm font-semibold text-[#4F46E5]">Sign in</a>
+                        <form id="accountLogoutForm" action="logout" method="post">
+                            <button type="submit" class="w-full h-10 mt-4 rounded-xl border border-[#D4DDE9] text-sm font-semibold">Sign out</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main
+        class="max-w-[1180px]
+               mx-auto
+
+               px-4 sm:px-8
+
+               py-8 sm:py-10 lg:py-12
+
+               pb-20"
+    >
+
+
+        <!-- =====================================
+             HEADING
+        ====================================== -->
+
+        <section
+            class="mb-7
+                   animate-page-item"
+            style="animation-delay: 80ms;"
+        >
+
+            <h2
+                class="text-2xl sm:text-3xl
+                       font-bold
+                       text-slate-900"
+            >
+                Report a lost item
+            </h2>
+
+
+            <p id="stepText" class="text-sm text-slate-500 mt-1">
+                Step 1 of 4
+            </p>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PROGRESS / TABS
+        ====================================== -->
+
+        <section
+            class="mb-12
+                   animate-page-item"
+            style="animation-delay: 160ms;"
+        >
+
+            <div
+                class="grid grid-cols-4
+                       gap-2 sm:gap-4"
+            >
+
+
+                <!-- STEP 1 -->
+
+                <button type="button" data-step="1" class="step-tab group">
+
+                    <div
+                        class="step-bar h-1.5
+                               bg-indigo-600
+                               rounded-full
+                               transition duration-300"
+                    ></div>
+
+
+                    <div class="flex justify-center mt-3">
+
+                        <span
+                            class="step-label text-xs
+                                   font-bold
+                                   text-indigo-600
+                                   group-hover:text-indigo-700
+                                   transition"
+                        >
+                            Item type
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+
+                <!-- STEP 2 -->
+
+                <button type="button" data-step="2" class="step-tab group">
+
+                    <div
+                        class="step-bar h-1.5
+                               bg-slate-200
+                               rounded-full
+                               transition duration-300"
+                    ></div>
+
+
+                    <div class="flex justify-center mt-3">
+
+                        <span
+                            class="step-label text-xs
+                                   text-slate-500
+                                   group-hover:text-indigo-600
+                                   transition"
+                        >
+                            Details & photo
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+
+                <!-- STEP 3 -->
+
+                <button type="button" data-step="3" class="step-tab group">
+
+                    <div
+                        class="step-bar h-1.5
+                               bg-slate-200
+                               rounded-full
+                               transition duration-300"
+                    ></div>
+
+
+                    <div class="flex justify-center mt-3">
+
+                        <span
+                            class="step-label text-xs
+                                   text-slate-500
+                                   group-hover:text-indigo-600
+                                   transition"
+                        >
+                            Location & time
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+
+                <!-- STEP 4 -->
+
+                <button type="button" data-step="4" class="step-tab group">
+
+                    <div
+                        class="step-bar h-1.5
+                               bg-slate-200
+                               rounded-full
+                               transition duration-300"
+                    ></div>
+
+
+                    <div class="flex justify-center mt-3">
+
+                        <span
+                            class="step-label text-xs
+                                   text-slate-500
+                                   group-hover:text-indigo-600
+                                   transition"
+                        >
+                            Review & confirm
+                        </span>
+
+                    </div>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FORM
+        ====================================== -->
+
+        <form id="lostItemForm" action="reports?type=LOST" method="post" enctype="multipart/form-data">
+
+
+            <!-- =====================================
+                 STEP 1 — ITEM TYPE
+            ====================================== -->
+
+            <section id="step1" class="step-panel">
+
+                <section
+                    class="mb-8
+                           animate-page-item"
+                    style="animation-delay: 240ms;"
+                >
+
+                    <span
+                        class="text-sm
+                               font-bold
+                               text-indigo-600"
+                    >
+                        ITEM TYPE
+                    </span>
+
+
+                    <h2
+                        class="text-3xl sm:text-4xl
+                               font-bold
+                               text-slate-900
+                               mt-3"
+                    >
+                        What kind of item did you lose?
+                    </h2>
+
+
+                    <p
+                        class="max-w-3xl
+                               text-sm sm:text-base
+                               text-slate-500
+
+                               mt-3
+
+                               leading-relaxed"
+                    >
+                        Choose the option that best describes your item.
+                        If none fit, select Other.
+                    </p>
+
+                </section>
+
+
+                <section
+                    class="bg-white
+                           border border-slate-200
+                           rounded-xl
+
+                           p-5 sm:p-6 lg:p-7
+
+                           grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
+
+                           gap-4
+
+                           mb-6
+
+                           animate-page-item
+
+                           hover:shadow-lg
+                           hover:border-slate-300
+
+                           transition duration-200"
+                    style="animation-delay: 320ms;"
+                >
+
+                    <button type="button" data-type="Electronics"
+                        class="item-type-card p-5 text-left border border-slate-200 rounded-xl
+                               hover:border-indigo-400 hover:bg-indigo-50 hover:-translate-y-1
+                               hover:shadow-md transition duration-200">
+                        <div class="text-2xl mb-3"><i data-lucide="headphones" class="w-6 h-6"></i></div>
+                        <strong class="text-sm">Electronics</strong>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Phones, headphones, laptops and similar items.
+                        </p>
+                    </button>
+
+                    <button type="button" data-type="Bag or accessory"
+                        class="item-type-card p-5 text-left border border-slate-200 rounded-xl
+                               hover:border-indigo-400 hover:bg-indigo-50 hover:-translate-y-1
+                               hover:shadow-md transition duration-200">
+                        <div class="text-2xl mb-3"><i data-lucide="backpack" class="w-6 h-6"></i></div>
+                        <strong class="text-sm">Bag or accessory</strong>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Backpacks, wallets, pouches and accessories.
+                        </p>
+                    </button>
+
+                    <button type="button" data-type="ID or card"
+                        class="item-type-card p-5 text-left border border-slate-200 rounded-xl
+                               hover:border-indigo-400 hover:bg-indigo-50 hover:-translate-y-1
+                               hover:shadow-md transition duration-200">
+                        <div class="text-2xl mb-3"><i data-lucide="credit-card" class="w-6 h-6"></i></div>
+                        <strong class="text-sm">ID or card</strong>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Student IDs, bank cards and identification.
+                        </p>
+                    </button>
+
+                    <button type="button" data-type="Keys"
+                        class="item-type-card p-5 text-left border border-slate-200 rounded-xl
+                               hover:border-indigo-400 hover:bg-indigo-50 hover:-translate-y-1
+                               hover:shadow-md transition duration-200">
+                        <div class="text-2xl mb-3"><i data-lucide="key-round" class="w-6 h-6"></i></div>
+                        <strong class="text-sm">Keys</strong>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Room, vehicle, locker or other keys.
+                        </p>
+                    </button>
+
+                    <button type="button" data-type="Clothing"
+                        class="item-type-card p-5 text-left border border-slate-200 rounded-xl
+                               hover:border-indigo-400 hover:bg-indigo-50 hover:-translate-y-1
+                               hover:shadow-md transition duration-200">
+                        <div class="text-2xl mb-3"><i data-lucide="shirt" class="w-6 h-6"></i></div>
+                        <strong class="text-sm">Clothing</strong>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Jackets, uniforms, shoes and other clothing.
+                        </p>
+                    </button>
+
+                    <button type="button" data-type="Other"
+                        class="item-type-card p-5 text-left border border-slate-200 rounded-xl
+                               hover:border-indigo-400 hover:bg-indigo-50 hover:-translate-y-1
+                               hover:shadow-md transition duration-200">
+                        <div class="text-2xl mb-3"><i data-lucide="ellipsis" class="w-6 h-6"></i></div>
+                        <strong class="text-sm">Other</strong>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Anything that does not fit the options above.
+                        </p>
+                    </button>
+
+                </section>
+
+                <input type="hidden" id="itemType" name="itemType">
+                <div
+    id="otherItemContainer"
+    class="hidden mt-5 animate-page-item"
+>
+    <label
+        for="otherItemDescription"
+        class="block text-sm font-bold mb-3"
+    >
+        Describe your item
+    </label>
+
+    <input
+        type="text"
+        id="otherItemDescription"
+        name="otherItemDescription"
+        placeholder="e.g., calculator, water bottle, umbrella..."
+        class="w-full
+               h-12
+               px-4
+               border
+               border-slate-300
+               rounded-xl
+               bg-white
+               text-sm
+               outline-none
+               hover:border-slate-400
+               focus:border-indigo-500
+               focus:ring-2
+               focus:ring-indigo-100
+               transition"
+    >
+
+    <p class="text-xs text-slate-500 mt-2">
+        Briefly describe what you lost.
+    </p>
+</div>
+                <section
+                    class="flex justify-end
+                           animate-page-item"
+                    style="animation-delay: 400ms;"
+                >
+
+                    <button
+                        type="button"
+                        data-next="2"
+
+                        class="next-step-button
+                               h-12
+
+                               w-full sm:w-[400px]
+
+                               bg-indigo-600
+
+                               hover:bg-indigo-700
+
+                               text-white
+
+                               rounded-xl
+
+                               text-sm
+                               font-bold
+
+                               hover:-translate-y-0.5
+                               hover:shadow-lg
+
+                               active:translate-y-0
+
+                               transition duration-200"
+                    >
+
+                        Continue to details
+
+                        <span class="ml-3">
+                            <i data-lucide="arrow-right" class="w-4 h-4 ml-3 inline-block"></i>
+                        </span>
+
+                    </button>
+
+                </section>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 STEP 2 — DETAILS + PHOTO
+            ====================================== -->
+
+            <section id="step2" class="step-panel hidden">
+
+                <section
+                    class="mb-8
+                           animate-page-item"
+                    style="animation-delay: 80ms;"
+                >
+
+                    <span
+                        class="text-sm
+                               font-bold
+                               text-indigo-600"
+                    >
+                        DETAILS & PHOTO
+                    </span>
+
+
+                    <h2
+                        class="text-3xl sm:text-4xl
+                               font-bold
+                               text-slate-900
+                               mt-3"
+                    >
+                        Help us recognize your item.
+                    </h2>
+
+
+                    <p
+                        class="max-w-3xl
+                               text-sm sm:text-base
+                               text-slate-500
+
+                               mt-3
+
+                               leading-relaxed"
+                    >
+                        Share only what feels comfortable. You can add more
+                        identifying details privately if a match is found.
+                    </p>
+
+                </section>
+
+
+                <section
+                    class="bg-white
+
+                           border border-slate-200
+
+                           rounded-xl
+
+                           p-5 sm:p-6 lg:p-7
+
+                           grid grid-cols-1 lg:grid-cols-2
+
+                           gap-8
+
+                           mb-6
+
+                           animate-page-item
+
+                           hover:shadow-lg
+                           hover:border-slate-300
+
+                           transition duration-200"
+                    style="animation-delay: 160ms;"
+                >
+
+
+                    <!-- LEFT SIDE -->
+
+                    <div class="space-y-6">
+
+
+                        <!-- ITEM NAME -->
+
+                        <div>
+
+                            <label
+                                for="item-name"
+
+                                class="block
+                                       text-sm
+                                       font-bold
+                                       mb-3"
+                            >
+                                What did you lose?
+                            </label>
+
+
+                            <input
+                                id="item-name"
+                                type="text"
+                                name="itemName"
+                                required
+
+                                placeholder="e.g., navy Sony headphones"
+
+                                class="w-full
+                                       h-12
+
+                                       px-4
+
+                                       border
+                                       border-slate-300
+
+                                       rounded-xl
+
+                                       text-sm
+
+                                       outline-none
+
+                                       hover:border-slate-400
+
+                                       focus:border-indigo-500
+
+                                       focus:ring-2
+                                       focus:ring-indigo-100
+
+                                       transition"
+                            >
+
+                        </div>
+
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div>
+
+                            <label
+                                for="description"
+
+                                class="block
+                                       text-sm
+                                       font-bold
+                                       mb-3"
+                            >
+                                Describe it
+                            </label>
+
+
+                            <textarea
+                                id="description"
+                                name="description"
+
+                                rows="7"
+
+                                placeholder="Color, brand, case, stickers, or other helpful details"
+
+                                class="w-full
+
+                                       px-4 py-3
+
+                                       border
+                                       border-slate-300
+
+                                       rounded-xl
+
+                                       text-sm
+
+                                       resize-none
+
+                                       outline-none
+
+                                       hover:border-slate-400
+
+                                       focus:border-indigo-500
+
+                                       focus:ring-2
+                                       focus:ring-indigo-100
+
+                                       transition"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- RIGHT SIDE PHOTO -->
+
+                    <div>
+
+                        <label
+                            class="block
+                                   text-sm
+                                   font-bold
+                                   mb-3"
+                        >
+
+                            Add a photo
+
+                            <span
+                                class="font-normal
+                                       text-slate-500"
+                            >
+                                (optional)
+                            </span>
+
+                        </label>
+
+
+
+                        <label
+                            class="flex-1
+                                   min-h-[260px]
+
+                                   border-2
+                                   border-dashed
+                                   border-indigo-500
+
+                                   rounded-xl
+
+                                   bg-indigo-50/30
+
+                                   flex
+                                   flex-col
+
+                                   items-center
+                                   justify-center
+
+                                   text-center
+
+                                   cursor-pointer
+
+                                   hover:bg-indigo-50
+                                   hover:border-indigo-600
+                                   hover:scale-[1.01]
+
+                                   transition duration-200"
+                        >
+
+                            <input
+                                type="file"
+
+                                name="itemPhoto"
+
+                                accept="image/png,image/jpeg"
+
+                                class="hidden"
+                            >
+
+
+                            <div
+                                class="w-12 h-12
+                                       rounded-xl
+
+                                       bg-indigo-100
+
+                                       flex items-center
+                                       justify-center
+
+                                       text-indigo-600
+                                       text-xl
+
+                                       mb-4
+
+                                       transition duration-200"
+                            >
+                                <i data-lucide="image-plus" class="w-6 h-6"></i>
+                            </div>
+
+
+                            <strong
+                                class="text-sm
+                                       text-indigo-700"
+                            >
+                                Take or upload a photo
+                            </strong>
+
+
+                            <span
+                                class="text-xs
+                                       text-slate-500
+                                       mt-2"
+                            >
+                                JPG, PNG up to 10 MB
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                <section
+                    class="bg-indigo-50
+
+                           border border-indigo-100
+
+                           rounded-xl
+
+                           px-5 py-4
+
+                           mb-8
+
+                           animate-page-item
+
+                           hover:bg-indigo-100/70
+                           hover:border-indigo-200
+
+                           transition duration-200"
+                    style="animation-delay: 240ms;"
+                >
+
+                    <div class="flex gap-4 items-start">
+
+
+                        <div
+                            class="text-indigo-600
+                                   text-xl
+                                   shrink-0"
+                        >
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+
+
+                        <div>
+
+                            <strong
+                                class="text-sm
+                                       text-indigo-800"
+                            >
+                                Your report stays private.
+                            </strong>
+
+
+                            <p
+                                class="text-xs
+                                       text-indigo-700
+                                       mt-1"
+                            >
+                                Exact identifying details are only shared
+                                during secure claim verification.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section
+                    class="flex
+                           flex-col-reverse sm:flex-row
+
+                           gap-4
+
+                           justify-between
+
+                           animate-page-item"
+                    style="animation-delay: 320ms;"
+                >
+
+
+                    <button
+                        type="button"
+                        data-prev="1"
+
+                        class="h-12
+                               px-7
+
+                               border
+                               border-slate-300
+
+                               bg-white
+
+                               rounded-xl
+
+                               text-sm
+                               font-bold
+
+                               hover:bg-slate-50
+                               hover:border-slate-400
+                               hover:-translate-y-0.5
+                               hover:shadow-sm
+
+                               active:translate-y-0
+
+                               transition duration-200"
+                    >
+
+                        <i data-lucide="arrow-left" class="w-4 h-4 inline-block mr-2"></i>Back
+
+                    </button>
+
+
+
+                    <button
+                        type="button"
+                        data-next="3"
+
+                        class="h-12
+
+                               w-full sm:w-[400px]
+
+                               bg-indigo-600
+
+                               hover:bg-indigo-700
+
+                               text-white
+
+                               rounded-xl
+
+                               text-sm
+                               font-bold
+
+                               hover:-translate-y-0.5
+                               hover:shadow-lg
+
+                               active:translate-y-0
+
+                               transition duration-200"
+                    >
+
+                        Continue to location
+
+                        <span class="ml-3">
+                            <i data-lucide="arrow-right" class="w-4 h-4 ml-3 inline-block"></i>
+                        </span>
+
+                    </button>
+
+                </section>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 STEP 3 — LOCATION + TIME
+            ====================================== -->
+
+            <section id="step3" class="step-panel hidden">
+
+                <section
+                    class="mb-8
+                           animate-page-item"
+                    style="animation-delay: 80ms;"
+                >
+
+                    <span
+                        class="text-sm
+                               font-bold
+                               text-indigo-600"
+                    >
+                        LOCATION & TIME
+                    </span>
+
+
+                    <h2
+                        class="text-3xl sm:text-4xl
+                               font-bold
+                               text-slate-900
+                               mt-3"
+                    >
+                        Where and when did you lose it?
+                    </h2>
+
+
+                    <p
+                        class="max-w-3xl
+                               text-sm sm:text-base
+                               text-slate-500
+
+                               mt-3
+
+                               leading-relaxed"
+                    >
+                        An approximate location or time is enough.
+                        The more context you provide, the better the match can be.
+                    </p>
+
+                </section>
+
+
+                <section
+                    class="bg-white
+
+                           border border-slate-200
+
+                           rounded-xl
+
+                           p-5 sm:p-6 lg:p-7
+
+                           grid grid-cols-1 md:grid-cols-2
+
+                           gap-6
+
+                           mb-6
+
+                           animate-page-item
+
+                           hover:shadow-lg
+                           hover:border-slate-300
+
+                           transition duration-200"
+                    style="animation-delay: 160ms;"
+                >
+
+
+                    <div class="md:col-span-2">
+
+                        <label
+                            for="lost-location"
+
+                            class="block
+                                   text-sm
+                                   font-bold
+                                   mb-3"
+                        >
+                            Where did you lose it?
+                        </label>
+
+
+                        <input
+                            id="lost-location"
+                            type="text"
+                            name="lostLocation"
+                            required
+
+                            placeholder="e.g. Science Library, 2nd floor"
+
+                            class="w-full
+                                   h-12
+
+                                   px-4
+
+                                   border
+                                   border-slate-300
+
+                                   rounded-xl
+
+                                   text-sm
+
+                                   outline-none
+
+                                   hover:border-slate-400
+
+                                   focus:border-indigo-500
+
+                                   focus:ring-2
+                                   focus:ring-indigo-100
+
+                                   transition"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label
+                            for="lost-date"
+
+                            class="block
+                                   text-sm
+                                   font-bold
+                                   mb-3"
+                        >
+                            Date
+                        </label>
+
+
+                        <input
+                            id="lost-date"
+                            type="date"
+                            name="lostDate"
+                            required
+
+                            class="w-full
+                                   h-12
+
+                                   px-4
+
+                                   border
+                                   border-slate-300
+
+                                   rounded-xl
+
+                                   text-sm
+
+                                   outline-none
+
+                                   hover:border-slate-400
+
+                                   focus:border-indigo-500
+
+                                   focus:ring-2
+                                   focus:ring-indigo-100
+
+                                   transition"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label
+                            for="lost-time"
+
+                            class="block
+                                   text-sm
+                                   font-bold
+                                   mb-3"
+                        >
+                            Approximate time
+                            <span class="font-normal text-slate-500">
+                                (optional)
+                            </span>
+                        </label>
+
+
+                        <input
+                            id="lost-time"
+                            type="time"
+                            name="lostTime"
+
+                            class="w-full
+                                   h-12
+
+                                   px-4
+
+                                   border
+                                   border-slate-300
+
+                                   rounded-xl
+
+                                   text-sm
+
+                                   outline-none
+
+                                   hover:border-slate-400
+
+                                   focus:border-indigo-500
+
+                                   focus:ring-2
+                                   focus:ring-indigo-100
+
+                                   transition"
+                        >
+
+                    </div>
+
+                </section>
+
+
+                <section
+                    class="flex
+                           flex-col-reverse sm:flex-row
+
+                           gap-4
+
+                           justify-between
+
+                           animate-page-item"
+                    style="animation-delay: 240ms;"
+                >
+
+
+                    <button
+                        type="button"
+                        data-prev="2"
+
+                        class="h-12
+                               px-7
+
+                               border
+                               border-slate-300
+
+                               bg-white
+
+                               rounded-xl
+
+                               text-sm
+                               font-bold
+
+                               hover:bg-slate-50
+                               hover:border-slate-400
+                               hover:-translate-y-0.5
+                               hover:shadow-sm
+
+                               transition duration-200"
+                    >
+
+                        <i data-lucide="arrow-left" class="w-4 h-4 inline-block mr-2"></i>Back
+
+                    </button>
+
+
+
+                    <button
+                        type="button"
+                        data-next="4"
+
+                        class="h-12
+
+                               w-full sm:w-[400px]
+
+                               bg-indigo-600
+
+                               hover:bg-indigo-700
+
+                               text-white
+
+                               rounded-xl
+
+                               text-sm
+                               font-bold
+
+                               hover:-translate-y-0.5
+                               hover:shadow-lg
+
+                               transition duration-200"
+                    >
+
+                        Review report
+
+                        <span class="ml-3">
+                            <i data-lucide="arrow-right" class="w-4 h-4 ml-3 inline-block"></i>
+                        </span>
+
+                    </button>
+
+                </section>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 STEP 4 — REVIEW + CONFIRM
+            ====================================== -->
+
+            <section id="step4" class="step-panel hidden">
+
+                <section
+                    class="mb-8
+                           animate-page-item"
+                    style="animation-delay: 80ms;"
+                >
+
+                    <span
+                        class="text-sm
+                               font-bold
+                               text-indigo-600"
+                    >
+                        REVIEW & CONFIRM
+                    </span>
+
+
+                    <h2
+                        class="text-3xl sm:text-4xl
+                               font-bold
+                               text-slate-900
+                               mt-3"
+                    >
+                        Review your report.
+                    </h2>
+
+
+                    <p
+                        class="max-w-3xl
+                               text-sm sm:text-base
+                               text-slate-500
+
+                               mt-3
+
+                               leading-relaxed"
+                    >
+                        Check the information below before submitting your report.
+                    </p>
+
+                </section>
+
+
+                <section
+                    class="bg-white
+
+                           border border-slate-200
+
+                           rounded-xl
+
+                           p-5 sm:p-6 lg:p-7
+
+                           mb-6
+
+                           animate-page-item
+
+                           hover:shadow-lg
+                           hover:border-slate-300
+
+                           transition duration-200"
+                    style="animation-delay: 160ms;"
+                >
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+                        <div>
+                            <p class="text-xs text-slate-500">Item type</p>
+                            <p id="reviewType" class="mt-1 text-sm font-semibold">—</p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-slate-500">Item name</p>
+                            <p id="reviewName" class="mt-1 text-sm font-semibold">—</p>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <p class="text-xs text-slate-500">Description</p>
+                            <p id="reviewDescription" class="mt-1 text-sm text-slate-700">—</p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-slate-500">Location</p>
+                            <p id="reviewLocation" class="mt-1 text-sm font-semibold">—</p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-slate-500">Date</p>
+                            <p id="reviewDate" class="mt-1 text-sm font-semibold">—</p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-slate-500">Approximate time</p>
+                            <p id="reviewTime" class="mt-1 text-sm font-semibold">—</p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-slate-500">Photo</p>
+                            <p id="reviewPhoto" class="mt-1 text-sm font-semibold">No photo selected</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section
+                    class="bg-indigo-50
+
+                           border border-indigo-100
+
+                           rounded-xl
+
+                           px-5 py-4
+
+                           mb-8
+
+                           animate-page-item
+
+                           hover:bg-indigo-100/70
+                           hover:border-indigo-200
+
+                           transition duration-200"
+                    style="animation-delay: 240ms;"
+                >
+
+                    <label class="flex items-start gap-3">
+
+                        <input
+                            id="confirmReport"
+                            name="confirmReport"
+                            type="checkbox"
+                            required
+                            class="mt-0.5 h-4 w-4 accent-indigo-600"
+                        >
+
+                        <span class="text-sm text-indigo-800">
+                            I confirm that the information above is accurate to the best of my knowledge.
+                        </span>
+
+                    </label>
+
+                </section>
+
+
+                <section
+                    class="flex
+                           flex-col-reverse sm:flex-row
+
+                           gap-4
+
+                           justify-between
+
+                           animate-page-item"
+                    style="animation-delay: 320ms;"
+                >
+
+
+                    <button
+                        type="button"
+                        data-prev="3"
+
+                        class="h-12
+                               px-7
+
+                               border
+                               border-slate-300
+
+                               bg-white
+
+                               rounded-xl
+
+                               text-sm
+                               font-bold
+
+                               hover:bg-slate-50
+                               hover:border-slate-400
+                               hover:-translate-y-0.5
+                               hover:shadow-sm
+
+                               transition duration-200"
+                    >
+
+                        <i data-lucide="arrow-left" class="w-4 h-4 inline-block mr-2"></i>Back
+
+                    </button>
+
+
+
+                    <button
+                        type="submit"
+
+                        class="h-12
+
+                               w-full sm:w-[400px]
+
+                               bg-indigo-600
+
+                               hover:bg-indigo-700
+
+                               text-white
+
+                               rounded-xl
+
+                               text-sm
+                               font-bold
+
+                               hover:-translate-y-0.5
+                               hover:shadow-lg
+
+                               transition duration-200"
+                    >
+
+                        Submit lost item report
+
+                    </button>
+
+                </section>
+
+            </section>
+
+
+        </form>
+
+    </main>
+    <script>
+        const lostItemForm = document.getElementById("lostItemForm");
+
+        const stepPanels = document.querySelectorAll(".step-panel");
+        const stepTabs = document.querySelectorAll(".step-tab");
+        const itemTypeCards = document.querySelectorAll(".item-type-card");
+
+        const itemTypeInput = document.getElementById("itemType");
+        const otherItemContainer = document.getElementById("otherItemContainer");
+
+        const otherItemDescription = document.getElementById("otherItemDescription");
+ 
+        let currentStep = 1;
+
+
+        function showStep(step) {
+
+            currentStep = step;
+
+            stepPanels.forEach(function (panel) {
+                panel.classList.add("hidden");
+            });
+
+            document.getElementById(`step${step}`).classList.remove("hidden");
+
+            document.getElementById("stepText").textContent =
+                `Step ${step} of 4`;
+
+            stepTabs.forEach(function (tab) {
+
+                const tabStep = Number(tab.dataset.step);
+
+                const bar = tab.querySelector(".step-bar");
+                const label = tab.querySelector(".step-label");
+
+                if (tabStep <= step) {
+
+                    bar.classList.remove("bg-slate-200");
+                    bar.classList.add("bg-indigo-600");
+
+                } else {
+
+                    bar.classList.remove("bg-indigo-600");
+                    bar.classList.add("bg-slate-200");
+
+                }
+
+                if (tabStep === step) {
+
+                    label.classList.remove("text-slate-500");
+                    label.classList.add(
+                        "text-indigo-600",
+                        "font-bold"
+                    );
+
+                } else {
+
+                    label.classList.remove(
+                        "text-indigo-600",
+                        "font-bold"
+                    );
+
+                    label.classList.add("text-slate-500");
+
+                }
+
+            });
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        itemTypeCards.forEach(function (card) {
+
+            card.addEventListener("click", function () {
+
+                itemTypeCards.forEach(function (item) {
+
+                    item.classList.remove(
+                        "border-indigo-500",
+                        "bg-indigo-50",
+                        "ring-2",
+                        "ring-indigo-100"
+                    );
+
+                });
+
+                card.classList.add(
+                    "border-indigo-500",
+                    "bg-indigo-50",
+                    "ring-2",
+                    "ring-indigo-100"
+                );
+
+                itemTypeInput.value = card.dataset.type;
+
+
+
+if (card.dataset.type === "Other") {
+
+    otherItemContainer.classList.remove("hidden");
+
+    otherItemDescription.required = true;
+
+} else {
+
+    otherItemContainer.classList.add("hidden");
+
+    otherItemDescription.required = false;
+
+    otherItemDescription.value = "";
+
+}
+
+            });
+
+        });
+
+
+        document.querySelectorAll("[data-next]").forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                if (currentStep === 1 && !itemTypeInput.value) {
+
+                    alert("Please select an item type.");
+
+                    return;
+                }
+                if(currentStep === 1 && itemTypeInput.value === "Other") {
+                    if (!otherItemDescription.value.trim()) {
+
+                     otherItemDescription.reportValidity();
+
+                      return; }
+                }
+                
+                if (currentStep === 2) {
+
+                    const itemName =
+                        document.getElementById("item-name");
+
+                    if (!itemName.value.trim()) {
+
+                        itemName.reportValidity();
+
+                        return;
+                    }
+
+                }
+                
+                if (currentStep === 3) {
+
+                    const location =
+                        document.getElementById("lost-location");
+
+                    const date =
+                        document.getElementById("lost-date");
+
+                    if (!location.value.trim()) {
+
+                        location.reportValidity();
+
+                        return;
+                    }
+
+                    if (!date.value) {
+
+                        date.reportValidity();
+
+                        return;
+                    }
+
+                }
+
+                const nextStep = Number(button.dataset.next);
+
+                if (nextStep === 4) {
+                    updateReview();
+                }
+
+                showStep(nextStep);
+
+            });
+
+        });
+
+
+        document.querySelectorAll("[data-prev]").forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                showStep(Number(button.dataset.prev));
+
+            });
+
+        });
+
+
+        stepTabs.forEach(function (tab) {
+
+            tab.addEventListener("click", function () {
+
+                const requestedStep = Number(tab.dataset.step);
+
+                if (requestedStep <= currentStep) {
+                    showStep(requestedStep);
+                }
+
+            });
+
+        });
+
+
+        function updateReview() {
+
+            const photo =
+                lostItemForm.querySelector('[name="itemPhoto"]').files[0];
+
+            document.getElementById("reviewType").textContent =
+                itemTypeInput.value || "Not specified";
+
+            document.getElementById("reviewName").textContent =
+                document.getElementById("item-name").value || "Not specified";
+
+            document.getElementById("reviewDescription").textContent =
+                document.getElementById("description").value ||
+                "No description provided";
+
+            document.getElementById("reviewLocation").textContent =
+                document.getElementById("lost-location").value ||
+                "Not specified";
+
+            document.getElementById("reviewDate").textContent =
+                document.getElementById("lost-date").value ||
+                "Not specified";
+
+            document.getElementById("reviewTime").textContent =
+                document.getElementById("lost-time").value ||
+                "Not specified";
+
+            document.getElementById("reviewPhoto").textContent =
+                photo ? photo.name : "No photo selected";
+
+        }
+
+
+        
+lostItemForm.addEventListener("submit", function (event) {
+            if (!lostItemForm.checkValidity()) {
+                event.preventDefault();
+                lostItemForm.reportValidity();
+                return;
+            }
+
+            const formData = new FormData(lostItemForm);
+            const reportData = {
+                itemType: formData.get("itemType"),
+                otherItemDescription: formData.get("otherItemDescription") || null,
+                itemName: formData.get("itemName"),
+                description: formData.get("description") || "",
+                lostLocation: formData.get("lostLocation"),
+                lostDate: formData.get("lostDate"),
+                lostTime: formData.get("lostTime") || null
+            };
+            console.log("Lost report JSON:", JSON.stringify(reportData));
+        });
+
+        showStep(1);
+    </script>
+    <script src="account-bar.js"></script>
+</body>
+</html>
+
+
+

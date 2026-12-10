@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus account | Lost & Found</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#F4F6FA] text-[#26344A] flex items-center justify-center p-5">
+    <main class="w-full max-w-md bg-white border border-[#E1E8F0] rounded-2xl p-7 shadow-sm">
+        <a href="dashboard.html" class="text-sm text-[#4F46E5]">Campus Lost &amp; Found</a>
+        <h1 class="mt-5 text-2xl font-semibold">Your campus account</h1>
+        <p class="mt-2 text-sm text-[#687A98]">Sign in or create an account to continue.</p>
+
+        <form id="loginForm" action="login" method="post" class="mt-6">
+            <label for="loginEmail" class="block text-sm font-medium mb-2">Campus email</label>
+            <input id="loginEmail" name="email" type="email" required autocomplete="email" placeholder="name@university.edu" class="w-full h-11 px-3 border border-[#D4DDE9] rounded-xl outline-none focus:border-[#4F46E5]">
+            <label for="loginPassword" class="block text-sm font-medium mt-4 mb-2">Password</label>
+            <input id="loginPassword" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full h-11 px-3 border border-[#D4DDE9] rounded-xl outline-none focus:border-[#4F46E5]">
+            <button type="submit" class="w-full h-11 mt-5 rounded-xl bg-[#4F46E5] text-white font-semibold">Sign in</button>
+            <p class="text-sm text-center mt-5">New here? <button id="createAccountButton" type="button" class="text-[#4F46E5] font-semibold">Create an account</button></p>
+        </form>
+
+        <form id="registerForm" action="register" method="post" class="hidden mt-6">
+            <label for="registerUsername" class="block text-sm font-medium mb-2">Username</label>
+            <input id="registerUsername" name="username" type="text" required autocomplete="name" placeholder="Your name" class="w-full h-11 px-3 border border-[#D4DDE9] rounded-xl outline-none focus:border-[#4F46E5]">
+            <label for="registerEmail" class="block text-sm font-medium mt-4 mb-2">Campus email</label>
+            <input id="registerEmail" name="email" type="email" required autocomplete="email" placeholder="name@university.edu" class="w-full h-11 px-3 border border-[#D4DDE9] rounded-xl outline-none focus:border-[#4F46E5]">
+            <label for="registerPassword" class="block text-sm font-medium mt-4 mb-2">Password</label>
+            <input id="registerPassword" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Create a password" class="w-full h-11 px-3 border border-[#D4DDE9] rounded-xl outline-none focus:border-[#4F46E5]">
+            <p class="mt-2 text-xs text-[#687A98]">Use at least 8 characters with uppercase, lowercase, a number, and a special character.</p>
+            <button type="submit" class="w-full h-11 mt-5 rounded-xl bg-[#4F46E5] text-white font-semibold">Create account</button>
+            <p class="text-sm text-center mt-4">Already registered? <button id="showLoginButton" type="button" class="text-[#4F46E5] font-semibold">Sign in</button></p>
+        </form>
+        <p id="accountMessage" aria-live="polite" class="mt-4 text-sm"></p>
+    </main>
+    <script src="account.js"></script>
+</body>
+</html>

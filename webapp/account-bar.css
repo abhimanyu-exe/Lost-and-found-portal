@@ -1,0 +1,35 @@
+button {
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease,
+        border-color 180ms ease, color 180ms ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+}
+
+button i {
+    transition: transform 180ms ease;
+}
+
+button:hover i {
+    transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+
+    button:hover:not(:disabled),
+    button:active:not(:disabled) {
+        transform: none;
+    }
+
+    button i {
+        transition: none;
+    }
+}

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Lost & Found</title>
+
+    <!-- Icon library -->
+    <link href="https://cdn.lineicons.com/5.1/line/lineicons.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-[#F8F5EE] text-[#17243A] font-['Inter']">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="sticky top-0 z-50 bg-[#07182D] text-white border-b border-white/10">
+
+        <div class="max-w-[1500px] mx-auto h-[94px] px-8 flex items-center">
+
+            <!-- LOGO -->
+            <div class="flex items-center gap-4 shrink-0">
+
+                <!-- Temporary crest -->
+                <div
+                    class="w-12 h-14 border-2 border-white flex items-center justify-center text-white font-['Inter'] text-xl">
+                    C
+                </div>
+
+                <h1 class="font-['Inter'] text-[28px] leading-none font-semibold tracking-[-0.02em]">
+                    Campus Lost & Found
+                </h1>
+
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="ml-auto mr-12 flex items-center gap-10 h-full">
+
+                <a href="#"
+                    class="relative h-full flex items-center text-white text-[15px] font-semibold">
+                    Browse items
+                    <span class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#C5963D]"></span>
+                </a>
+
+                <a href="#"
+                    class="text-white text-[15px] hover:text-[#C5963D] transition">
+                    How it works
+                </a>
+
+                <a href="#"
+                    class="text-white text-[15px] hover:text-[#C5963D] transition">
+                    FAQs
+                </a>
+
+                <a href="#"
+                    class="text-white text-[15px] hover:text-[#C5963D] transition">
+                    Contact
+                </a>
+
+            </nav>
+
+            <!-- RIGHT SIDE -->
+            <div class="flex items-center gap-8">
+
+                <!-- SEARCH -->
+                <div
+                    class="w-[288px] h-[48px] border border-white/50 rounded-sm flex items-center px-4 gap-3 text-white/80">
+
+                    <i class="lni lni-search-1 text-xl"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Search items"
+                        class="flex-1 bg-transparent outline-none text-sm text-white placeholder:text-white/75">
+                </div>
+
+                <!-- ACCOUNT -->
+                <button id="accountButton" aria-expanded="false" aria-controls="accountPanel"
+                    class="flex items-center gap-3 group">
+
+                    <i class="lni lni-user-4 text-2xl"></i>
+
+                    <span class="text-sm">
+                        My account
+                    </span>
+
+                    <i class="lni lni-chevron-down text-sm group-hover:text-[#C5963D] transition"></i>
+
+                </button>
+
+                <!-- LOGIN PANEL -->
+                <div id="accountPanel" aria-hidden="true"
+                    class="hidden absolute right-8 top-[82px] w-[360px] bg-white text-[#17243A] rounded-xl border border-[#DED9CE] shadow-xl overflow-hidden">
+
+                    <div class="px-6 pt-6 pb-5 border-b border-[#E5E1D8]">
+                        <p class="text-xs uppercase tracking-[0.15em] text-[#A18A62]">
+                            Campus account
+                        </p>
+
+                        <h2 class="mt-2 text-2xl font-['Inter']">
+                            Welcome back
+                        </h2>
+
+                        <p class="mt-1 text-sm text-gray-500">
+                            Sign in to manage your lost & found reports.
+                        </p>
+                    </div>
+
+                    <div class="p-6">
+<label class="block text-sm font-medium mb-2">Campus email</label>
+<input type="email" placeholder="name@university.edu" class="w-full h-11 px-3 border border-[#D8D4C9] rounded-lg bg-[#FAF9F6] outline-none focus:border-[#2E4374] focus:ring-2 focus:ring-[#2E4374]/10">
+<label class="block text-sm font-medium mb-2 mt-5">Password</label>
+<input type="password" placeholder="Enter your password" class="w-full h-11 px-3 border border-[#D8D4C9] rounded-lg bg-[#FAF9F6] outline-none focus:border-[#2E4374] focus:ring-2 focus:ring-[#2E4374]/10">
+<button class="w-full h-11 mt-6 rounded-lg bg-[#B98B2E] text-[#07182D] font-semibold text-sm">Sign in</button>
+<p class="text-center text-sm text-gray-500 mt-5">New here? <button id="createAccountButton" class="text-[#2E4374] font-semibold">Create an account</button></p>
+</div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section class="max-w-[1330px] mx-auto px-8 pt-12 pb-8">
+
+            <div class="flex items-start justify-between gap-12">
+
+                <!-- LEFT SIDE -->
+                <div>
+                    <h2 class="font-['Inter'] text-[#10213B] text-[64px] leading-[1.02] font-semibold tracking-[-0.035em] max-w-[850px]">
+                        Find what belongs to you.
+                    </h2>
+
+                    <p class="mt-5 text-[#26344A] text-[20px] max-w-[620px] leading-8">
+                        Search or browse items reported across campus.<br>
+                        We’ll help return them to their owners.
+                    </p>
+                </div>
+
+                <!-- REPORT BUTTON -->
+                <button
+                    class="shrink-0 mt-14 flex items-center gap-4 border border-[#A97818] text-[#A97818] bg-transparent hover:bg-[#A97818] hover:text-white px-8 py-5 rounded-sm font-semibold text-[18px] transition">
+
+                    <i class="lni lni-tag-1 text-2xl"></i>
+                    Report an item
+
+                </button>
+            </div>
+
+            <!-- ================= STATISTICS ================= -->
+
+            <div class="mt-9 border-y border-[#D8D1C3] py-5 flex items-center">
+
+                <!-- STAT 1 -->
+                <div class="flex items-center gap-6 w-1/2">
+
+                    <div class="text-[#A97818] text-4xl">
+                        <i class="lni lni-clipboard text-4xl"></i>
+                    </div>
+
+                    <div>
+                        <p class="font-['Inter'] text-[38px] leading-none font-semibold tracking-[-0.025em] text-[#17243A]">
+                            386
+                        </p>
+
+                        <p class="mt-2 text-sm text-[#394458]">
+                            Active reports
+                        </p>
+                    </div>
+                </div>
+
+                <!-- DIVIDER -->
+                <div class="h-16 w-px bg-[#D8D1C3]"></div>
+
+                <!-- STAT 2 -->
+                <div class="flex items-center gap-6 pl-16">
+
+                    <div class="text-[#A97818] text-4xl">
+                        <i class="lni lni-users text-4xl"></i>
+                    </div>
+
+                    <div>
+                        <p class="font-['Inter'] text-[38px] leading-none font-semibold tracking-[-0.025em] text-[#17243A]">
+                            1,248
+                        </p>
+
+                        <p class="mt-2 text-sm text-[#394458]">
+                            Items reunited
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FILTER TOOLBAR ================= -->
+
+        <section class="max-w-[1330px] mx-auto px-8 pb-4">
+
+            <div class="flex items-center justify-between gap-6">
+
+                <!-- FILTERS -->
+                <div class="flex items-center gap-6">
+
+                    <button
+                        class="flex items-center justify-between gap-12 h-11 px-4 min-w-[205px] bg-transparent border border-[#D1C9BA] rounded-sm text-sm text-[#17243A] hover:border-[#A97818] transition">
+                        <span>Status</span>
+                        <i class="lni lni-chevron-down text-sm"></i>
+                    </button>
+
+                    <button
+                        class="flex items-center justify-between gap-12 h-11 px-4 min-w-[205px] bg-transparent border border-[#D1C9BA] rounded-sm text-sm text-[#17243A] hover:border-[#A97818] transition">
+                        <span>Category</span>
+                        <i class="lni lni-chevron-down text-sm"></i>
+                    </button>
+
+                    <button
+                        class="flex items-center justify-between gap-12 h-11 px-4 min-w-[205px] bg-transparent border border-[#D1C9BA] rounded-sm text-sm text-[#17243A] hover:border-[#A97818] transition">
+                        <span>Location</span>
+                        <i class="lni lni-chevron-down text-sm"></i>
+                    </button>
+
+                </div>
+
+                <!-- RESULTS + SORT -->
+                <div class="flex items-center gap-5 text-sm text-[#3B4657]">
+
+                    <span>
+                        312 results
+                    </span>
+
+                    <span class="h-8 w-px bg-[#D8D1C3]"></span>
+
+                    <button class="flex items-center gap-3 hover:text-[#A97818] transition">
+                        <span>Sort by: <strong class="font-semibold text-[#17243A]">Newest</strong></span>
+                        <i class="lni lni-chevron-down text-sm"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ITEM GRID ================= -->
+
+        <section class="max-w-[1330px] mx-auto px-8 pb-7">
+
+            <div class="grid grid-cols-4 gap-5">
+
+                <!-- CARD 1 -->
+                <article class="bg-[#FBF9F3] border border-[#D4CCBE] rounded-md overflow-hidden">
+
+                    <div class="relative h-[190px] bg-[#E8E5DC] overflow-hidden">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+                            alt="Black backpack"
+                            class="w-full h-full object-cover">
+
+                    </div>
+
+                    <div class="p-4">
+
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="w-3 h-3 rounded-sm bg-[#B94820]"></span>
+                            <span class="text-[#283548]">Lost</span>
+                        </div>
+
+                        <h3 class="mt-3 font-['Inter'] text-[22px] font-semibold tracking-[-0.02em] text-[#17243A]">
+                            Black backpack
+                        </h3>
+
+                        <p class="mt-1 font-mono text-sm text-[#3F4A5A]">
+                            LF-25-04921
+                        </p>
+
+                        <div class="mt-4 flex items-center justify-between gap-3 text-xs text-[#4C5665]">
+                            <p class="flex items-center gap-2">
+                                <i class="lni lni-map-marker-1 text-base"></i>
+                                Library / First Floor
+                            </p>
+
+                            <span class="whitespace-nowrap">
+                                May 12, 2025
+                            </span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 2 -->
+                <article class="bg-[#FBF9F3] border border-[#D4CCBE] rounded-md overflow-hidden">
+
+                    <div class="relative h-[190px] bg-[#E8E5DC] overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1580130732478-4e339fb6836f?auto=format&fit=crop&w=800&q=80"
+                            alt="Student ID card"
+                            class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="p-4">
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="w-3 h-3 rounded-sm bg-[#3C7D1C]"></span>
+                            <span class="text-[#283548]">Found</span>
+                        </div>
+
+                        <h3 class="mt-3 font-['Inter'] text-[22px] font-semibold tracking-[-0.02em] text-[#17243A]">
+                            Student ID card
+                        </h3>
+
+                        <p class="mt-1 font-mono text-sm text-[#3F4A5A]">
+                            LF-25-04877
+                        </p>
+
+                        <div class="mt-4 flex items-center justify-between gap-3 text-xs text-[#4C5665]">
+                            <p class="flex items-center gap-2">
+                                <i class="lni lni-map-marker-1 text-base"></i>
+                                Union / Information Desk
+                            </p>
+                            <span class="whitespace-nowrap">May 11, 2025</span>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 3 -->
+                <article class="bg-[#FBF9F3] border-2 border-[#17243A] rounded-md overflow-hidden shadow-md">
+
+                    <div class="relative h-[190px] bg-[#E8E5DC] overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80"
+                            alt="Keys with campus lanyard"
+                            class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="p-4">
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="w-3 h-3 rounded-sm bg-[#3C7D1C]"></span>
+                            <span class="text-[#283548]">Found</span>
+                        </div>
+
+                        <h3 class="mt-3 font-['Inter'] text-[22px] font-semibold tracking-[-0.02em] text-[#17243A]">
+                            Keys with campus lanyard
+                        </h3>
+
+                        <p class="mt-1 font-mono text-sm text-[#3F4A5A]">
+                            LF-25-04852
+                        </p>
+
+                        <div class="mt-4 flex items-center justify-between gap-3 text-xs text-[#4C5665]">
+                            <p class="flex items-center gap-2">
+                                <i class="lni lni-map-marker-1 text-base"></i>
+                                Science Center / 2nd Floor
+                            </p>
+                            <span class="whitespace-nowrap">May 10, 2025</span>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 4 -->
+                <article class="bg-[#FBF9F3] border border-[#D4CCBE] rounded-md overflow-hidden">
+
+                    <div class="relative h-[190px] bg-[#E8E5DC] overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80"
+                            alt="Water bottle"
+                            class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="p-4">
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="w-3 h-3 rounded-sm bg-[#B94820]"></span>
+                            <span class="text-[#283548]">Lost</span>
+                        </div>
+
+                        <h3 class="mt-3 font-['Inter'] text-[22px] font-semibold tracking-[-0.02em] text-[#17243A]">
+                            Water bottle
+                        </h3>
+
+                        <p class="mt-1 font-mono text-sm text-[#3F4A5A]">
+                            LF-25-04831
+                        </p>
+
+                        <div class="mt-4 flex items-center justify-between gap-3 text-xs text-[#4C5665]">
+                            <p class="flex items-center gap-2">
+                                <i class="lni lni-map-marker-1 text-base"></i>
+                                Athletic Complex / Track
+                            </p>
+                            <span class="whitespace-nowrap">May 9, 2025</span>
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RESULTS / PAGINATION ================= -->
+
+        <section class="max-w-[1330px] mx-auto px-8 pb-8">
+
+            <div class="border-t border-[#D8D1C3] pt-4 flex items-center justify-between">
+
+                <p class="text-sm text-[#6B675C]">
+                    Showing
+                    <span class="font-medium text-[#17243A]">1–4</span>
+                    of
+                    <span class="font-medium text-[#17243A]">312</span>
+                    items
+                </p>
+
+                <div class="flex items-center gap-2">
+
+                    <button class="w-8 h-8 flex items-center justify-center text-[#8A867B]">
+                        <i class="lni lni-chevron-left text-sm"></i>
+                    </button>
+
+                    <button class="w-8 h-8 flex items-center justify-center rounded-sm bg-[#17243A] text-white text-sm">
+                        1
+                    </button>
+
+                    <button class="w-8 h-8 flex items-center justify-center text-[#596274] text-sm">
+                        2
+                    </button>
+
+                    <button class="w-8 h-8 flex items-center justify-center text-[#596274] text-sm">
+                        3
+                    </button>
+
+                    <span class="px-1 text-[#8A867B]">...</span>
+
+                    <button class="w-8 h-8 flex items-center justify-center text-[#596274]">
+                        <i class="lni lni-chevron-right text-sm"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="border-t border-[#D8D1C3] bg-[#F8F5EE] text-[#17243A]">
+
+        <div class="max-w-[1330px] mx-auto px-8 py-8">
+
+            <div class="grid grid-cols-[1.7fr_1fr_1fr_1fr_1.3fr] gap-10">
+
+                <!-- BRAND -->
+                <div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-14 border-2 border-[#17243A] flex items-center justify-center font-['Inter'] text-xl">
+                            C
+                        </div>
+
+                        <div>
+                            <h2 class="font-['Inter'] text-2xl">
+                                Campus University
+                            </h2>
+                            <p class="mt-1 text-sm text-[#4D5665]">
+                                Learning. Community. Purpose.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- LOST & FOUND -->
+                <div>
+                    <h3 class="font-semibold text-sm">Lost & Found</h3>
+
+                    <div class="mt-4 space-y-3 text-sm text-[#4D5665]">
+                        <a href="#" class="block hover:text-[#A97818] transition">Browse items</a>
+                        <a href="#" class="block hover:text-[#A97818] transition">Report an item</a>
+                        <a href="#" class="block hover:text-[#A97818] transition">How it works</a>
+                    </div>
+                </div>
+
+                <!-- SUPPORT -->
+                <div>
+                    <h3 class="font-semibold text-sm">Support</h3>
+
+                    <div class="mt-4 space-y-3 text-sm text-[#4D5665]">
+                        <a href="#" class="block hover:text-[#A97818] transition">FAQs</a>
+                        <a href="#" class="block hover:text-[#A97818] transition">Contact</a>
+                    </div>
+                </div>
+
+                <!-- HOURS -->
+                <div>
+                    <h3 class="font-semibold text-sm">Hours</h3>
+
+                    <div class="mt-4 space-y-2 text-sm text-[#4D5665]">
+                        <p>Monday–Friday</p>
+                        <p>8:00 a.m.–6:00 p.m.</p>
+                    </div>
+                </div>
+
+                <!-- CONTACT -->
+                <div class="text-sm text-[#4D5665] space-y-4">
+
+                    <p class="flex items-start gap-3">
+                        <i class="lni lni-map-marker-1 text-lg text-[#17243A]"></i>
+                        <span>
+                            100 Campus Way<br>
+                            College Town, ST 12345
+                        </span>
+                    </p>
+
+                    <p class="flex items-center gap-3">
+                        <i class="lni lni-envelope text-lg text-[#17243A]"></i>
+                        lostandfound@campus.edu
+                    </p>
+
+                    <p class="pl-7">
+                        555-123-4567
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= TEMPORARY ACCOUNT JS ================= -->
+
+    <script>
+const accountButton = document.getElementById("accountButton");
+const accountPanel = document.getElementById("accountPanel");
+accountButton.addEventListener("click", function () { accountPanel.classList.toggle("hidden"); });
+</script>
+
+</body>
+
+</html>
